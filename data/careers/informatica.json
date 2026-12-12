@@ -1,0 +1,74 @@
+{
+ "id": "inf",
+ "name": "Licenciatura en Informática",
+ "short": "Informática",
+ "source": "https://informaticaunahur.github.io/licenciatura-informatica/",
+ "validFrom": "2026-2C",
+ "termsEstimated": true,
+ "subjectCredits": 257,
+ "terms": [
+  [
+   {"id": "LOG", "requires": []},
+   {"id": "MI1", "requires": []},
+   {"id": "OC1", "requires": [], "credits": 7},
+   {"id": "CUL", "requires": []},
+   {"id": "TYS", "requires": []}
+  ],
+  [
+   {"id": "ING", "requires": []},
+   {"id": "PE", "requires": ["LOG"]},
+   {"id": "MI2", "requires": ["MI1"]},
+   {"id": "LI1", "requires": ["LOG"]},
+   {"id": "OC2", "requires": ["OC1"]}
+  ],
+  [
+   {"id": "POO1", "requires": ["PE"]},
+   {"id": "ED", "requires": ["PE"]},
+   {"id": "BD", "requires": ["PE"]},
+   {"id": "MI3", "requires": ["MI2"]},
+   {"id": "RED", "requires": ["OC1"]}
+  ],
+  [
+   {"id": "POO2", "requires": ["POO1"]},
+   {"id": "UNA", "requires": []},
+   {"id": "SYO", "requires": ["PE"]},
+   {"id": "ALG", "requires": ["ED"]},
+   {"id": "SO", "requires": ["OC1"]}
+  ],
+  [
+   {"id": "CIU", "requires": ["BD", "POO2"]},
+   {"id": "EPE", "requires": ["BD", "POO2"]},
+   {"id": "IS1", "requires": ["SYO"]},
+   {"id": "AL", "requires": ["LI1"]},
+   {"id": "EPT", "requires": ["TYS"]}
+  ],
+  [
+   {"id": "DAP", "requires": ["CIU", "EPE", "IS1"]},
+   {"id": "LAB", "requires": ["OC2", "RED", "SO"]},
+   {"id": "LI2", "requires": ["MI2", "POO2", "ALG"]},
+   {"id": "AS1", "requires": ["CIU", "EPE", "IS1"]},
+   {"id": "MI4", "requires": ["MI3", "AL"]}
+  ],
+  [
+   {"id": "IS2", "requires": ["IS1"]},
+   {"id": "PYE", "requires": ["MI4"]},
+   {"id": "LI3", "requires": ["PE", "SO"]},
+   {"id": "SI", "requires": ["LAB"]},
+   {"id": "CYC", "requires": ["ALG", "AL"]}
+  ],
+  [
+   {"id": "FRN", "requires": ["PYE"]},
+   {"id": "LI4", "requires": ["ALG", "LI2"]},
+   {"id": "FLG", "requires": ["CYC"]},
+   {"id": "AS2", "requires": ["AS1"]},
+   {"id": "PPI", "requires": ["DAP"]}
+  ],
+  [
+   {"id": "GPD", "requires": ["IS2"]},
+   {"id": "AA", "requires": ["FRN"]},
+   {"id": "SDT", "requires": ["LAB"]},
+   {"id": "ACO", "requires": ["LAB"]},
+   {"id": "PFI", "requires": ["LI4", "PPI"], "credits": 7}
+  ]
+ ]
+}

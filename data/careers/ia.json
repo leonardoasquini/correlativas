@@ -1,0 +1,41 @@
+{
+ "id": "ia",
+ "name": "Tecnicatura Universitaria en Inteligencia Artificial",
+ "short": "Tec. IA",
+ "source": "https://informaticaunahur.github.io/tecnicatura-inteligencia-artificial/",
+ "validFrom": "2026-2C",
+ "termsEstimated": false,
+ "subjectCredits": 108,
+ "terms": [
+  [
+   {"id": "MI1", "requires": []},
+   {"id": "LOG", "requires": []},
+   {"id": "IIA", "requires": []},
+   {"id": "CUL", "requires": []},
+   {"id": "AL", "requires": ["MI1"]}
+  ],
+  [
+   {"id": "CAL", "requires": ["MI1"]},
+   {"id": "TP1", "requires": ["CAL"]},
+   {"id": "TYS", "requires": ["AL"]}
+  ],
+  [
+   {"id": "BD", "requires": ["LOG"]},
+   {"id": "PYE", "requires": ["AL", "CAL"]},
+   {"id": "TP2", "requires": ["TP1"]},
+   {"id": "FCD", "requires": ["IIA", "AL", "CAL"]}
+  ],
+  [
+   {"id": "FRN", "requires": ["FCD"]},
+   {"id": "AA", "requires": ["TP2", "FCD"]},
+   {"id": "TP3", "requires": ["TP2"]},
+   {"id": "ING", "requires": []}
+  ],
+  [
+   {"id": "UNA", "requires": []},
+   {"id": "AAA", "requires": ["AA", "FCD"]},
+   {"id": "PIV", "requires": ["AA", "TP3"]},
+   {"id": "PI", "requires": ["AA", "TP3"]}
+  ]
+ ]
+}

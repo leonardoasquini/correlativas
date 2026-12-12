@@ -1,0 +1,58 @@
+{
+ "id": "vj",
+ "name": "Licenciatura en Desarrollo de Videojuegos y Simulaciones",
+ "short": "Videojuegos",
+ "source": "https://informaticaunahur.github.io/licenciatura-videojuegos-simulaciones/",
+ "validFrom": "2026-2C",
+ "termsEstimated": false,
+ "subjectCredits": 210,
+ "terms": [
+  [
+   {"id": "MI1", "requires": []},
+   {"id": "LOG", "requires": []},
+   {"id": "IV", "requires": []},
+   {"id": "CUL", "requires": []}
+  ],
+  [
+   {"id": "TDC", "requires": ["IV"]},
+   {"id": "TP1", "requires": ["LOG"], "credits": 7},
+   {"id": "ADV", "requires": []},
+   {"id": "UNA", "requires": []}
+  ],
+  [
+   {"id": "POO1", "requires": ["TP1"]},
+   {"id": "DIE", "requires": ["ADV"]},
+   {"id": "IMV", "requires": ["LOG"]},
+   {"id": "PV1", "requires": ["TP1"]}
+  ],
+  [
+   {"id": "PLN", "requires": ["PV1"]},
+   {"id": "BD", "requires": ["LOG"]},
+   {"id": "EIS", "requires": ["POO1", "PV1"]},
+   {"id": "PV2", "requires": ["DIE", "IMV", "PV1"]}
+  ],
+  [
+   {"id": "DLU", "requires": ["TDC"]},
+   {"id": "TEI", "requires": ["TP1"]},
+   {"id": "CAD", "requires": ["MI1"]},
+   {"id": "SM1", "requires": ["PV1"]}
+  ],
+  [
+   {"id": "DA3", "requires": ["ADV"]},
+   {"id": "SM2", "requires": ["SM1"]},
+   {"id": "TYS", "requires": []},
+   {"id": "MI2", "requires": ["MI1"]}
+  ],
+  [
+   {"id": "SM3", "requires": ["CAD", "SM2"]},
+   {"id": "PV3", "requires": ["BD", "PV2"]},
+   {"id": "CGR", "requires": ["DA3", "MI2"]},
+   {"id": "PPV", "requires": ["PV2", "SM2"]}
+  ],
+  [
+   {"id": "ROB", "requires": ["TEI"]},
+   {"id": "EVI", "requires": ["PV2"]},
+   {"id": "PFV", "requires": ["PV3", "CGR", "PPV"]}
+  ]
+ ]
+}

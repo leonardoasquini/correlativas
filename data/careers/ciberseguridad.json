@@ -1,0 +1,58 @@
+{
+ "id": "ci",
+ "name": "Licenciatura en Ciberseguridad",
+ "short": "Ciberseguridad",
+ "source": "https://informaticaunahur.github.io/licenciatura-ciberseguridad/",
+ "validFrom": "2026-2C",
+ "termsEstimated": false,
+ "subjectCredits": 210,
+ "terms": [
+  [
+   {"id": "MI1", "requires": []},
+   {"id": "LOG", "requires": []},
+   {"id": "ISC", "requires": []},
+   {"id": "CUL", "requires": []}
+  ],
+  [
+   {"id": "TIC", "requires": ["ISC"]},
+   {"id": "OC1", "requires": []},
+   {"id": "BD", "requires": ["LOG"]},
+   {"id": "TP1", "requires": ["ISC"]}
+  ],
+  [
+   {"id": "RED", "requires": ["OC1"]},
+   {"id": "OC2", "requires": ["OC1"]},
+   {"id": "SO", "requires": ["OC1"]},
+   {"id": "OPE", "requires": ["LOG", "TIC"]}
+  ],
+  [
+   {"id": "UNA", "requires": []},
+   {"id": "RAV", "requires": ["RED"]},
+   {"id": "SI", "requires": ["RED", "SO"]},
+   {"id": "DSO", "requires": ["TP1", "OPE"]}
+  ],
+  [
+   {"id": "LI3", "requires": ["TP1", "SO"]},
+   {"id": "LAB", "requires": ["RED", "SO"], "credits": 7},
+   {"id": "MI2", "requires": ["MI1"]},
+   {"id": "GIS", "requires": ["SI"]}
+  ],
+  [
+   {"id": "TYS", "requires": []},
+   {"id": "DSE", "requires": ["BD", "DSO"]},
+   {"id": "CAF", "requires": ["RAV", "SI"]},
+   {"id": "CRI", "requires": ["MI2"]}
+  ],
+  [
+   {"id": "CNU", "requires": ["TYS"]},
+   {"id": "COF", "requires": ["DSE", "LI3"]},
+   {"id": "ARI", "requires": ["GIS"]},
+   {"id": "PPC", "requires": ["LAB", "DSE"]}
+  ],
+  [
+   {"id": "CDC", "requires": ["CAF"]},
+   {"id": "CDF", "requires": ["COF", "ARI"]},
+   {"id": "PFC", "requires": ["COF", "CNU", "PPC"], "credits": 7}
+  ]
+ ]
+}

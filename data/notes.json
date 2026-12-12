@@ -1,0 +1,9 @@
+[
+  "Se asume que dos materias con el mismo nombre son equivalentes entre carreras. Confirmalo con el ITI (creditos.iti@unahur.edu.ar) antes de planificar.",
+  "Una misma materia puede tener correlativas o créditos distintos según la carrera (por ejemplo Taller de Programación I, Seguridad de la Información, Laboratorio de SO y Redes, Álgebra Lineal, Bases de Datos u Organización de Computadoras 1). Cada carrera usa los de su plan.",
+  "Cuatrimestres: los de Ciberseguridad y Videojuegos salen del plan oficial en PDF y los de IA de la página de la carrera. En Informática son una estimación, porque el plan los agrupa por año. En el plan de IA hay correlativas dentro del mismo cuatrimestre (por ejemplo Cálculo y Taller de Programación I), tal como figuran publicadas.",
+  "Créditos: en algunas materias la página de la carrera no coincide con el PDF del plan. Se usaron los valores que hacen coincidir el total con el del plan oficial (Ciberseguridad: Laboratorio de SO y Redes y Proyecto final; Informática: Organización de Computadoras 1 y Proyecto final; Videojuegos: Taller de Programación I).",
+  "En Videojuegos, la página publica que Programación de videojuegos III requiere Programación con Objetos II, que no está en ese plan. Se tomó como error y se usa Programación de videojuegos II.",
+  "En la Tecnicatura en IA, la página lista a Taller de Programación III como correlativa de sí misma. Se supuso Taller de Programación II.",
+  "Las prácticas profesionales y los proyectos finales son propios de cada carrera. Falta la Ingeniería en Computación, anunciada como “próximamente”."
+]
