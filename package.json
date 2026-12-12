@@ -1,0 +1,27 @@
+{
+  "name": "unahur-correlativas",
+  "version": "1.0.0",
+  "description": "Seguimiento de materias, correlativas y simultaneidad de las carreras de Informática de la UNAHUR (herramienta no oficial).",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "npx --yes serve .",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate": "node scripts/validate-data.mjs",
+    "test": "vitest run",
+    "check": "npm run lint && npm run format:check && npm run validate && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "jsdom": "^31.2.0",
+    "prettier": "^3.10.2",
+    "vitest": "^5.1.2"
+  }
+}
