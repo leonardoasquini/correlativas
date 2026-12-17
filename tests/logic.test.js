@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { prepare } from "../src/data.js";
+import { prepare, subset } from "../src/data.js";
 import {
   careerStats,
   creditsOf,
@@ -98,5 +98,22 @@ describe("relaciones y rótulos", () => {
     expect(termLabel(0)).toBe("Cuatrimestre 1 · Año 1");
     expect(termLabel(3)).toBe("Cuatrimestre 4 · Año 2");
     expect(termLabel(8)).toBe("Cuatrimestre 9 · Año 5");
+  });
+});
+
+describe("alternativas entre carreras", () => {
+  it("una materia se acredita aprobando otra de otra carrera", () => {
+    const item = { id: "C", requires: ["A", "B"], alternatives: ["D"] };
+    expect(status(item, new Set())).toBe("bl");
+    expect(status(item, new Set(["D"]))).toBe("ok");
+  });
+});
+
+describe("subconjunto de carreras", () => {
+  it("restringe carreras y materias a las elegidas", () => {
+    const only = subset(ctx, ["y"]);
+    expect(only.careers.map((c) => c.id)).toEqual(["y"]);
+    expect(only.where).toEqual({ A: ["y"], B: ["y"] });
+    expect(doubleImpact(only.careers, only.where, new Set())).toEqual([]);
   });
 });

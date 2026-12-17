@@ -26,3 +26,15 @@ export async function loadData() {
   const careers = await Promise.all(slugs.map((slug) => getJSON(`data/careers/${slug}.json`)));
   return prepare({ subjects, careers, notes });
 }
+
+/** Vista restringida a las carreras elegidas (para comparar sólo algunas). */
+export function subset(ctx, ids) {
+  const set = new Set(ids);
+  const careers = ctx.careers.filter((c) => set.has(c.id));
+  const where = {};
+  for (const [id, list] of Object.entries(ctx.where)) {
+    const kept = list.filter((cid) => set.has(cid));
+    if (kept.length) where[id] = kept;
+  }
+  return { ...ctx, careers, where };
+}

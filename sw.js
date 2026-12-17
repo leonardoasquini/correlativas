@@ -2,16 +2,18 @@
 // Estrategia: se responde desde la caché y se refresca en segundo plano (los cambios de los
 // planes aparecen en la siguiente apertura). Si cambia la estructura de archivos, subí VERSION.
 const VERSION = "v1";
-const CACHE = `unahur-correlativas-${VERSION}`;
+const CACHE = `iti-unahur-correlativas-${VERSION}`;
 const SHELL = [
   "./",
   "index.html",
+  "app.html",
   "manifest.webmanifest",
   "icons/icon.svg",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",
   "src/data.js",
+  "src/home.js",
   "src/logic.js",
   "src/main.js",
   "src/state.js",
@@ -26,6 +28,12 @@ const SHELL = [
   "data/careers/ciberseguridad.json",
   "data/careers/ia.json",
   "data/careers/informatica.json",
+  "data/careers/ing-energia-electrica.json",
+  "data/careers/ing-metalurgica.json",
+  "data/careers/lic-diseno-industrial.json",
+  "data/careers/lic-gestion-mantenimiento.json",
+  "data/careers/tec-electromovilidad.json",
+  "data/careers/tec-mantenimiento-hospitalario.json",
   "data/careers/videojuegos.json",
 ];
 

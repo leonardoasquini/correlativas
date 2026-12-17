@@ -1,0 +1,68 @@
+{
+ "id": "di",
+ "name": "Licenciatura en Diseño Industrial",
+ "short": "Diseño Industrial",
+ "area": "Mantenimiento y diseño",
+ "kind": "Licenciatura",
+ "duration": "4 años",
+ "intermediate": "Técnico/a Universitario/a en Diseño Industrial (2 años y medio)",
+ "source": "https://unahur.edu.ar/licenciatura-en-diseno-industrial/",
+ "validFrom": "2026-2C",
+ "termsEstimated": true,
+ "subjectCredits": 210,
+ "normativa": "Plan RCS 380/24; correlativas RCS 28/25",
+ "terms": [
+  [
+   {"id": "INDI", "requires": []},
+   {"id": "SRG", "requires": [], "credits": 7},
+   {"id": "TECI", "requires": []},
+   {"id": "MOD", "requires": []}
+  ],
+  [
+   {"id": "TADII", "requires": ["INDI"]},
+   {"id": "MAT", "requires": []},
+   {"id": "MORI", "requires": ["SRG"]},
+   {"id": "CUL", "requires": []}
+  ],
+  [
+   {"id": "TADIII", "requires": ["TADII"]},
+   {"id": "TYS", "requires": []},
+   {"id": "TAPRI", "requires": ["INDI", "TECI"]},
+   {"id": "TECII", "requires": ["INDI", "TECI"]},
+   {"id": "PRO", "requires": ["MAT"]}
+  ],
+  [
+   {"id": "CAD", "requires": ["TECI", "MAT"]},
+   {"id": "TADIIII", "requires": ["TADIII", "MORI"]},
+   {"id": "MORII", "requires": ["MORI", "TADII"]},
+   {"id": "TFDI", "requires": ["TECI", "MOD", "TADII"]},
+   {"id": "UNA", "requires": []}
+  ],
+  [
+   {"id": "TADIIV", "requires": ["TADIIII", "TECII"]},
+   {"id": "TECIII", "requires": ["TECII", "TADIII"]},
+   {"id": "TFDII", "requires": ["TFDI", "TADIII"]},
+   {"id": "DIIN", "requires": ["TYS", "TADIII"]},
+   {"id": "INGI", "requires": []}
+  ],
+  [
+   {"id": "DCP", "requires": ["TADIIII", "TYS"]},
+   {"id": "TAPRII", "requires": ["TAPRI", "CAD", "TFDI"]},
+   {"id": "MID", "requires": ["PRO", "TADIIII"]},
+   {"id": "GECO", "requires": ["TYS"]}
+  ],
+  [
+   {"id": "LDI", "requires": ["TADIIV", "DIIN"]},
+   {"id": "NUTE", "requires": ["TFDII", "TECIII", "TAPRI"]},
+   {"id": "DEIU", "requires": ["TADIIV", "CAD"]},
+   {"id": "GEPR", "requires": ["DIIN", "TECIII"]},
+   {"id": "COPR", "requires": ["MORII", "TADIIV"]}
+  ],
+  [
+   {"id": "PFDI", "requires": ["DCP", "MID", "LDI"]},
+   {"id": "ECDI", "requires": ["GECO", "DIIN"]},
+   {"id": "DES", "requires": ["DIIN", "TAPRII"]},
+   {"id": "SUS", "requires": ["DCP", "GECO"]}
+  ]
+ ]
+}

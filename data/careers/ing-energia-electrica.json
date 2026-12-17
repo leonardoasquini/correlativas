@@ -1,0 +1,82 @@
+{
+ "id": "el",
+ "name": "Ingeniería en Energía Eléctrica",
+ "short": "Ing. Eléctrica",
+ "area": "Ingeniería y energía",
+ "kind": "Ingeniería",
+ "duration": "5 años",
+ "intermediate": "Técnico/a Universitario/a en Energía Eléctrica (2 años y medio)",
+ "source": "https://unahur.edu.ar/ingenieria-electrica/",
+ "validFrom": "2026-2C",
+ "termsEstimated": false,
+ "subjectCredits": 270,
+ "normativa": "Plan RCS 302/25; correlativas RCS 23/2026",
+ "terms": [
+  [
+   {"id": "IEE", "requires": []},
+   {"id": "AGA", "requires": []},
+   {"id": "CUL", "requires": []},
+   {"id": "QUI", "requires": []},
+   {"id": "IAM", "requires": []}
+  ],
+  [
+   {"id": "ELE", "requires": ["IEE", "IAM"]},
+   {"id": "SRG", "requires": []},
+   {"id": "FISI", "requires": ["IAM"]},
+   {"id": "UNA", "requires": []},
+   {"id": "ANMAI", "requires": ["IAM"]}
+  ],
+  [
+   {"id": "SIME", "requires": ["ELE"]},
+   {"id": "PRO", "requires": ["CUL"]},
+   {"id": "CIEL", "requires": ["AGA", "ELE"]},
+   {"id": "INGI", "requires": []},
+   {"id": "FISII", "requires": ["FISI"]}
+  ],
+  [
+   {"id": "IASH", "requires": ["QUI"]},
+   {"id": "DIEI", "requires": ["CIEL"]},
+   {"id": "ELEC", "requires": ["SIME"]},
+   {"id": "INGII", "requires": ["INGI"]}
+  ],
+  [
+   {"id": "MAELI", "requires": ["CIEL"]},
+   {"id": "EICIEI", "requires": ["CIEL", "IASH"]},
+   {"id": "ANMAII", "requires": ["ANMAI"]},
+   {"id": "TER", "requires": ["QUI", "IAM"]}
+  ],
+  [
+   {"id": "ORIN", "requires": ["EICIEI"]},
+   {"id": "MAEL", "requires": ["QUI"]},
+   {"id": "FISIII", "requires": ["FISII", "ANMAII"]},
+   {"id": "MAAV", "requires": ["ANMAII"]},
+   {"id": "PYE", "requires": ["AGA", "ANMAI"], "credits": 6}
+  ],
+  [
+   {"id": "SICO", "requires": ["ELEC", "MAAV"]},
+   {"id": "ERM", "requires": ["FISI"]},
+   {"id": "DIEII", "requires": ["DIEI"]},
+   {"id": "ELIN", "requires": ["ELEC"]},
+   {"id": "ELAP", "requires": ["FISIII"]}
+  ],
+  [
+   {"id": "MAELII", "requires": ["MAELI", "MAAV"]},
+   {"id": "MCE", "requires": ["SIME", "DIEI", "PYE"]},
+   {"id": "ACS", "requires": ["CIEL", "MAAV"]},
+   {"id": "UEE", "requires": ["MAELI"]},
+   {"id": "ECO", "requires": ["EICIEI", "ORIN"]}
+  ],
+  [
+   {"id": "TEE", "requires": ["MAELII", "ACS"]},
+   {"id": "DEE", "requires": ["DIEI", "MAELI"]},
+   {"id": "GEE", "requires": ["TER", "MAELII"]},
+   {"id": "LEG", "requires": ["ORIN"]}
+  ],
+  [
+   {"id": "SEP", "requires": ["SICO", "TEE"]},
+   {"id": "OIE", "requires": ["EICIEI"], "alternatives": ["ELEI", "ELEII", "ELEIII", "IIA"]},
+   {"id": "DLTET", "requires": ["ERM", "DIEII"]},
+   {"id": "EICIEII", "requires": ["UEE", "TEE", "DEE"]}
+  ]
+ ]
+}

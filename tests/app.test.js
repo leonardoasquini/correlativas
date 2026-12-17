@@ -4,11 +4,18 @@ import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 
 const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
 const tick = () => new Promise((r) => setTimeout(r, 0));
+const click = async (selector) => {
+  $(selector).click();
+  await tick();
+};
+const subjects = JSON.parse(readFileSync("data/subjects.json", "utf8"));
+const idOf = (name) => Object.keys(subjects).find((id) => subjects[id].name === name);
+const row = (text) => [...$$("#v tr")].find((tr) => tr.textContent.includes(text));
 
 beforeAll(async () => {
-  const html = readFileSync("index.html", "utf8");
-  document.body.innerHTML = html.match(/<body>([\s\S]*)<\/body>/)[1];
+  document.body.innerHTML = readFileSync("app.html", "utf8").match(/<body>([\s\S]*)<\/body>/)[1];
   window.scrollTo = () => {};
   globalThis.scrollTo = () => {};
   globalThis.fetch = async (path) => ({
@@ -20,47 +27,60 @@ beforeAll(async () => {
 });
 
 describe("interfaz", () => {
-  it("muestra la primera carrera por cuatrimestres", () => {
-    expect($("#nav").querySelectorAll("button")).toHaveLength(5);
+  it("muestra las diez carreras más la comparación, y la primera por cuatrimestres", () => {
+    expect($("#nav").querySelectorAll("button")).toHaveLength(11);
+    expect($("#nav a").getAttribute("href")).toBe("index.html");
     expect($("#v").textContent).toContain("Cuatrimestre 1 · Año 1");
-    expect($("#v").querySelectorAll("tr").length).toBeGreaterThan(30);
+    expect($$("#v tr").length).toBeGreaterThan(30);
   });
   it("marcar una materia habilita las que dependen de ella", async () => {
     const before = $("#v").textContent.match(/(\d+) disponibles/)[1];
-    $('input[data-id="ISC"]').click();
+    $(`input[data-id="${idOf("Introducción a lógica y Problemas Computacionales")}"]`).click();
     await tick();
-    expect($('input[data-id="ISC"]').checked).toBe(true);
-    expect(Number($("#v").textContent.match(/(\d+) disponibles/)[1])).toBe(Number(before) + 1);
+    expect(Number($("#v").textContent.match(/(\d+) disponibles/)[1])).toBe(Number(before) + 2);
     expect($("#v").textContent).toContain("1/31 materias");
   });
-  it("comparte el progreso entre carreras", async () => {
-    $('button[data-tab="vj"]').click();
+  it("comparte el progreso entre carreras de distintas áreas", async () => {
+    const cul = idOf("Cultura y alfabetización digital en la universidad");
+    $(`input[data-id="${cul}"]`).click();
     await tick();
-    $('input[data-id="MI1"]').click();
+    for (const tab of ["di", "el", "ma"]) {
+      await click(`button[data-tab="${tab}"]`);
+      expect($(`input[data-id="${cul}"]`).checked, tab).toBe(true);
+    }
+    const alg = idOf("Álgebra y Geometría Analítica");
+    await click('button[data-tab="el"]');
+    $(`input[data-id="${alg}"]`).click();
     await tick();
-    expect($("#v").textContent).toContain("1/31 materias");
-    $('button[data-tab="ci"]').click();
+    await click('button[data-tab="me"]');
+    expect($(`input[data-id="${alg}"]`).checked).toBe(true);
+  });
+  it("la Optativa de Ing. Eléctrica se acredita con una materia de otra carrera", async () => {
+    await click('button[data-tab="el"]');
+    expect(row("Optativa").textContent).not.toContain("Aprobada");
+    await click('button[data-tab="em"]');
+    $(`input[data-id="${idOf("Electromovilidad I")}"]`).click();
     await tick();
-    expect($("#v").textContent).toContain("2/31 materias");
-    $('button[data-tab="sim"]').click();
-    await tick();
-    expect($("#v").textContent).toContain("Materias en común entre carreras");
-    expect($("#v").querySelectorAll("tr").length).toBeGreaterThan(5);
+    await click('button[data-tab="el"]');
+    expect(row("Optativa").textContent).toContain("Aprobada");
   });
   it("dibuja el mapa y resalta correlativas al seleccionar", async () => {
-    $('button[data-tab="ia"]').click();
-    await tick();
-    $('button[data-v="map"]').click();
-    await tick();
+    await click('button[data-tab="ia"]');
+    await click('button[data-v="map"]');
     expect($("#mp .nd")).not.toBeNull();
-    expect($("#ln").querySelectorAll("path").length).toBeGreaterThan(10);
-    $('button[data-sel="FCD"]').click();
-    await tick();
+    expect($$("#ln path").length).toBeGreaterThan(10);
+    await click(`button[data-sel="${idOf("Fundamentos de ciencias de datos")}"]`);
     expect($(".nd.sl")).not.toBeNull();
-    expect($$(".nd.pre").length).toBe(3);
+    expect($$(".nd.pre")).toHaveLength(3);
+  });
+  it("permite elegir qué carreras comparar", async () => {
+    await click('button[data-tab="sim"]');
+    expect($("#v").textContent).toContain("Materias en común entre carreras");
+    await click('button[data-cmpall="0"]');
+    expect($("#v").textContent).toContain("Elegí al menos dos carreras");
+    await click('button[data-cmp="el"]');
+    await click('button[data-cmp="me"]');
+    expect($("#v").textContent).toContain("Matemática avanzada");
+    expect($("#v").textContent).not.toContain("Cibercrimen");
   });
 });
-
-function $$(s) {
-  return document.querySelectorAll(s);
-}

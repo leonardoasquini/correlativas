@@ -1,7 +1,7 @@
 {
-  "name": "unahur-correlativas",
+  "name": "iti-unahur-correlativas",
   "version": "1.0.0",
-  "description": "Seguimiento de materias, correlativas y simultaneidad de las carreras de Informática de la UNAHUR (herramienta no oficial).",
+  "description": "Correlativas y simultaneidad de las carreras del Instituto de Tecnología e Ingeniería de la UNAHUR (herramienta no oficial).",
   "private": true,
   "type": "module",
   "engines": {

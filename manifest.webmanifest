@@ -1,7 +1,7 @@
 {
-  "name": "Correlativas UNAHUR Informática",
-  "short_name": "Correlativas",
-  "description": "Seguimiento de materias, correlativas y simultaneidad de las carreras de Informática de la UNAHUR (herramienta no oficial).",
+  "name": "Correlativas ITI UNAHUR",
+  "short_name": "Correlativas ITI",
+  "description": "Seguimiento de materias, correlativas y simultaneidad de las carreras del Instituto de Tecnología e Ingeniería de la UNAHUR (herramienta no oficial).",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
@@ -9,8 +9,16 @@
   "background_color": "#f6f7f9",
   "theme_color": "#2457d6",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
     {
       "src": "icons/icon-maskable-512.png",
       "sizes": "512x512",

@@ -2,10 +2,15 @@
  "id": "ci",
  "name": "Licenciatura en Ciberseguridad",
  "short": "Ciberseguridad",
+ "area": "Informática y computación",
+ "kind": "Licenciatura",
+ "duration": "4 años",
+ "intermediate": "Técnico/a Universitario/a en Redes y Operaciones Informáticas (2 años)",
  "source": "https://informaticaunahur.github.io/licenciatura-ciberseguridad/",
  "validFrom": "2026-2C",
  "termsEstimated": false,
  "subjectCredits": 210,
+ "normativa": "Correlativas: RCS 131/2026 (plan RCS 305/25)",
  "terms": [
   [
    {"id": "MI1", "requires": []},
@@ -14,16 +19,16 @@
    {"id": "CUL", "requires": []}
   ],
   [
-   {"id": "TIC", "requires": ["ISC"]},
+   {"id": "TIC", "requires": ["LOG"]},
    {"id": "OC1", "requires": []},
    {"id": "BD", "requires": ["LOG"]},
-   {"id": "TP1", "requires": ["ISC"]}
+   {"id": "TP1", "requires": ["LOG"]}
   ],
   [
    {"id": "RED", "requires": ["OC1"]},
    {"id": "OC2", "requires": ["OC1"]},
    {"id": "SO", "requires": ["OC1"]},
-   {"id": "OPE", "requires": ["LOG", "TIC"]}
+   {"id": "OPE", "requires": ["ISC", "TIC"]}
   ],
   [
    {"id": "UNA", "requires": []},
@@ -33,7 +38,7 @@
   ],
   [
    {"id": "LI3", "requires": ["TP1", "SO"]},
-   {"id": "LAB", "requires": ["RED", "SO"], "credits": 7},
+   {"id": "LAB", "requires": ["RED", "SO", "OC2"], "credits": 7},
    {"id": "MI2", "requires": ["MI1"]},
    {"id": "GIS", "requires": ["SI"]}
   ],
@@ -44,7 +49,7 @@
    {"id": "CRI", "requires": ["MI2"]}
   ],
   [
-   {"id": "CNU", "requires": ["TYS"]},
+   {"id": "CNU", "requires": ["DSE"]},
    {"id": "COF", "requires": ["DSE", "LI3"]},
    {"id": "ARI", "requires": ["GIS"]},
    {"id": "PPC", "requires": ["LAB", "DSE"]}

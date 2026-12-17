@@ -3,40 +3,42 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Correlativas UNAHUR Informática</title>
+    <title>Correlativas ITI UNAHUR · Todas las carreras</title>
     <meta
       name="description"
-      content="Herramienta no oficial para seguir materias aprobadas, correlativas y simultaneidad de las carreras de Informática de la UNAHUR."
+      content="Herramienta no oficial para seguir materias, correlativas y simultaneidad de todas las carreras del Instituto de Tecnología e Ingeniería de la UNAHUR."
     />
     <meta name="theme-color" content="#2457d6" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <link rel="stylesheet" href="src/styles.css" />
-    <script type="module" src="src/main.js"></script>
+    <script type="module" src="src/home.js"></script>
   </head>
   <body>
     <a class="skip" href="#v">Saltar al contenido</a>
     <main>
-      <h1>Correlativas y simultaneidad · UNAHUR Informática</h1>
-      <p class="sub">
-        Herramienta no oficial. Planes vigentes desde el 2.º cuatrimestre 2026. Una materia marcada
-        cuenta en todas las carreras donde aparece con el mismo nombre. Las marcas se guardan solo
-        en este navegador.
-      </p>
-      <div id="hd">
-        <nav id="nav" aria-label="Carreras"></nav>
-        <div id="tb"></div>
-      </div>
+      <header class="hero">
+        <h1>Correlativas · Instituto de Tecnología e Ingeniería · UNAHUR</h1>
+        <p>
+          Marcá las materias que ya aprobaste, mirá cuáles podés cursar hoy y qué te habilita cada
+          una, en cada carrera del instituto. Si estás pensando en cursar más de una a la vez, el
+          tablero valida tus materias aprobadas entre todas ellas.
+        </p>
+        <p class="note">
+          Herramienta no oficial. Planes vigentes desde el 2.º cuatrimestre 2026. Tus marcas se
+          guardan solo en este navegador.
+        </p>
+      </header>
       <div id="v" tabindex="-1"></div>
-      <div id="f"></div>
-      <p id="msg" class="note" role="status"></p>
-      <input type="file" id="imp" accept="application/json,.json" hidden />
       <footer class="note">
-        Fuente de los planes:
+        Fuentes:
+        <a href="https://unahur.edu.ar/instituto-de-tecnologia-e-ingenieria/"
+          >Instituto de Tecnología e Ingeniería</a
+        >
+        (planes y resoluciones del Consejo Superior) y
         <a href="https://informaticaunahur.github.io/carreras/">Informática UNAHUR</a>. Proyecto
-        independiente, sin relación oficial con la universidad. Ante cualquier duda, consultá con el
-        Instituto de Tecnología e Ingeniería.
+        independiente, sin relación oficial con la universidad.
       </footer>
     </main>
     <noscript>Esta herramienta necesita JavaScript.</noscript>

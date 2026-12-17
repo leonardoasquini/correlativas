@@ -1,33 +1,42 @@
-# Correlativas UNAHUR Informática
+# Correlativas ITI UNAHUR
 
-Herramienta **no oficial** para seguir las materias aprobadas, las correlativas y la simultaneidad de las carreras del Instituto de Tecnología e Ingeniería (UNAHUR):
+Herramienta **no oficial** para seguir materias aprobadas, correlativas y simultaneidad de **todas las carreras del Instituto de Tecnología e Ingeniería** de la UNAHUR:
 
-- Licenciatura en Ciberseguridad
-- Licenciatura en Informática
-- Licenciatura en Desarrollo de Videojuegos y Simulaciones
-- Tecnicatura Universitaria en Inteligencia Artificial
+| Área                      | Carreras                                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Informática y computación | Lic. en Ciberseguridad · Lic. en Informática · Lic. en Videojuegos y Simulaciones · Tec. en Inteligencia Artificial |
+| Ingeniería y energía      | Ing. en Energía Eléctrica · Ing. Metalúrgica · Tec. en Electromovilidad                                             |
+| Mantenimiento y diseño    | Lic. en Gestión del Mantenimiento · Tec. en Mantenimiento Hospitalario · Lic. en Diseño Industrial                  |
 
-Sirve para ver qué materias tenés disponibles hoy, qué te habilita cada una y cuánto se solapan las carreras si querés cursar más de una a la vez.
-
-> **Aviso:** este proyecto es independiente y no tiene relación oficial con la UNAHUR. Los planes de estudio pertenecen a la universidad. Ante cualquier duda, consultá con el Instituto de Tecnología e Ingeniería (creditos.iti@unahur.edu.ar).
+> **Aviso:** proyecto independiente, sin relación oficial con la UNAHUR. Los planes de estudio pertenecen a la universidad. Ante cualquier duda, consultá con el instituto (creditos.iti@unahur.edu.ar).
 
 ## Qué incluye
 
-- **Lista por cuatrimestres** de cada carrera, con correlativas, créditos y estado (aprobada, disponible, bloqueada).
-- **Mapa de correlatividades**: una columna por cuatrimestre con flechas; al tocar una materia se resaltan sus correlativas y lo que habilita.
-- **Simultaneidad**: materias y créditos en común entre carreras, materias disponibles hoy que suman en 2 o más carreras y una matriz con todas.
-- **Progreso compartido**: una materia marcada cuenta en todas las carreras donde aparece con el mismo nombre (confirmá la equivalencia con el instituto).
-- **Exportar e importar el progreso** como archivo JSON, para pasarlo del celular a la computadora.
-- **App instalable (PWA)** que funciona sin conexión.
-- Pensada para celular y computadora, con navegación por teclado y lectores de pantalla.
+- **Presentación** (`index.html`): todas las carreras agrupadas por área, con tu avance en cada una y un resumen de las materias que se repiten.
+- **Tablero** (`app.html`): lista por cuatrimestres, mapa de correlatividades, y una vista de **simultaneidad** donde elegís qué carreras comparar (materias y créditos en común, materias disponibles hoy en más de una carrera y una matriz con el cuatrimestre de cada una). Se puede entrar directo con `app.html#el`, `app.html#sim`, etc.
+- **Validación entre carreras**: una materia aprobada cuenta en todas las carreras donde figura con el mismo nombre, y algunas se acreditan con materias de otra carrera (por ejemplo la Optativa de Ing. Eléctrica).
+- Exportar e importar el progreso, app instalable (PWA) que funciona sin conexión, accesible desde teclado y lectores de pantalla.
 
 ## Privacidad
 
-No hay cuentas ni servidor. Las marcas se guardan en el `localStorage` de tu navegador y no se envían a ningún lado. Si querés llevarlas a otro dispositivo, usá **Exportar progreso**.
+No hay cuentas ni servidor. Las marcas se guardan en el `localStorage` del navegador. Para llevarlas a otro dispositivo, usá **Exportar progreso**.
 
-## Instalarla como app
+## Estado de los datos
 
-En Chrome, Edge o Android aparece el botón **Instalar app** al pie de la página (o la opción "Instalar" del navegador). En iPhone: Compartir → Agregar a pantalla de inicio.
+| Carrera                            | Correlativas                        | Cuatrimestres                          |
+| ---------------------------------- | ----------------------------------- | -------------------------------------- |
+| Ciberseguridad                     | RCS 131/2026                        | Oficiales (plan en PDF)                |
+| Informática                        | RCS 150/25                          | Estimados                              |
+| Videojuegos y Simulaciones         | Página Informática UNAHUR (sin RCS) | Oficiales (plan en PDF)                |
+| Inteligencia Artificial            | Página Informática UNAHUR (sin RCS) | Oficiales (página de la carrera)       |
+| Ing. en Energía Eléctrica          | RCS 23/2026                         | Oficiales                              |
+| Ing. Metalúrgica                   | RCS 24/2026                         | Oficiales                              |
+| Tec. en Electromovilidad           | RCS 25/2026                         | Oficiales                              |
+| Lic. en Gestión del Mantenimiento  | RCS 29/25                           | Estimados (ordenados por correlativas) |
+| Tec. en Mantenimiento Hospitalario | RCS 307/25                          | Estimados                              |
+| Lic. en Diseño Industrial          | RCS 28/25                           | Estimados                              |
+
+Los supuestos y diferencias entre fuentes están en `data/notes.json` y se muestran al pie del tablero. Los créditos de cada plan cierran con el total oficial (lo verifica el validador).
 
 ## Desarrollo
 
@@ -39,73 +48,55 @@ npm start         # sirve la carpeta en un servidor local
 npm run check     # lint + formato + validación de datos + pruebas
 ```
 
-Scripts sueltos: `npm run lint`, `npm run format`, `npm run validate`, `npm test`.
-
 ### Estructura
 
 ```
-index.html              página única
-sw.js, manifest.webmanifest, icons/   app instalable y modo sin conexión
-src/
-  main.js               arranque, eventos y render
-  logic.js              reglas puras (estados, estadísticas, cruces entre carreras)
-  state.js              progreso del usuario (localStorage, exportar/importar)
-  data.js               carga de los planes
-  views/                lista, mapa, simultaneidad
-  styles.css
-data/
-  subjects.json         materias: nombre y créditos
-  careers.json          carreras publicadas
-  careers/*.json        un plan por carrera (cuatrimestres y correlativas)
-  notes.json            observaciones que se muestran al pie
+index.html, src/home.js     presentación de todas las carreras
+app.html, src/main.js       tablero (lista, mapa, simultaneidad)
+src/logic.js                reglas puras (estados, estadísticas, cruces)
+src/state.js                progreso del usuario (localStorage, exportar/importar)
+src/data.js                 carga de los planes
+src/views/                  lista, mapa, simultaneidad
+data/subjects.json          catálogo único de materias (nombre y créditos)
+data/careers/*.json         un plan por carrera (cuatrimestres y correlativas)
+data/careers.json           carreras publicadas y su orden
+data/notes.json             observaciones que se muestran al pie
 scripts/validate-data.mjs   validador de los planes
-tests/                  pruebas (Vitest + jsdom)
+sw.js, manifest.webmanifest, icons/   app instalable y modo sin conexión
 ```
 
-## Cómo corregir o actualizar un plan
+### Cómo corregir o sumar un plan
 
-Los planes viven en `data/`, no en el código. Un plan es una lista de cuatrimestres; cada materia indica sus correlativas:
+Un plan es una lista de cuatrimestres; cada materia indica sus correlativas y, si hace falta, otros datos:
 
 ```json
 {
-  "id": "ci",
-  "name": "Licenciatura en Ciberseguridad",
-  "short": "Ciberseguridad",
-  "source": "https://informaticaunahur.github.io/licenciatura-ciberseguridad/",
+  "id": "el",
+  "name": "Ingeniería en Energía Eléctrica",
+  "short": "Ing. Eléctrica",
+  "area": "Ingeniería y energía",
+  "kind": "Ingeniería",
+  "duration": "5 años",
+  "intermediate": "Técnico/a Universitario/a en Energía Eléctrica (2 años y medio)",
+  "source": "https://unahur.edu.ar/ingenieria-electrica/",
   "validFrom": "2026-2C",
   "termsEstimated": false,
-  "subjectCredits": 210,
-  "terms": [[{ "id": "MI1", "requires": [] }], [{ "id": "TIC", "requires": ["ISC"], "credits": 9 }]]
+  "subjectCredits": 270,
+  "terms": [[{ "id": "IEE", "requires": [] }], [{ "id": "ELE", "requires": ["IEE", "IAM"] }]]
 }
 ```
 
-- Los nombres y créditos generales están en `data/subjects.json`. Si una materia vale otros créditos en una carrera puntual, se agrega `"credits"` en esa carrera.
-- `subjectCredits` es el total de créditos de las materias del plan (sin las actividades curriculares acreditables).
-- `termsEstimated` es `true` cuando el plan oficial no publica los cuatrimestres y se repartieron a criterio.
-- Para sumar una carrera: agregá su archivo en `data/careers/`, listala en `data/careers.json` y sumá el archivo a la lista `SHELL` de `sw.js`.
+- Nombres y créditos generales están en `data/subjects.json`. Dos materias con el mismo nombre son **la misma materia**: si una carrera le asigna otros créditos, se agrega `"credits"` en esa carrera.
+- `"alternatives": ["ID", ...]` hace que una materia también se acredite aprobando alguna de esas (de cualquier carrera).
+- Para sumar una carrera: agregá su archivo en `data/careers/`, listalo en `data/careers.json` y sumá el archivo a `SHELL` en `sw.js` (una prueba avisa si falta).
 
-Después de editar, corré `npm run check`. El validador revisa que:
-
-- toda materia y correlativa exista y esté en el plan,
-- ninguna correlativa quede en un cuatrimestre posterior ni haya ciclos,
-- los créditos sumen el total declarado,
-- no sobren materias sin usar.
-
-Las correlativas dentro del mismo cuatrimestre se informan como advertencia (el plan de IA las publica así).
-
-Si en `sw.js` falta un archivo, la prueba `tests/pwa.test.js` avisa, porque sin él la app no funcionaría sin conexión. Cuando cambie la estructura de archivos, subí `VERSION` en `sw.js`.
+El validador revisa que toda materia y correlativa exista y esté en el plan, que ninguna correlativa quede en un cuatrimestre posterior ni haya ciclos, que los créditos sumen el total declarado, que no haya materias repetidas con distinto id ni sin uso. Las correlativas dentro del mismo cuatrimestre se informan como advertencia.
 
 ## Publicar en GitHub Pages
 
-1. Subí el repositorio a GitHub (rama `main`).
+1. Subí el repositorio a GitHub (rama `main`). Las carpetas que empiezan con punto (`.github`) se crean desde la web con **Add file → Create new file**, escribiendo la ruta completa, o con git.
 2. En **Settings → Pages**, elegí **Source: GitHub Actions**.
-3. Cada push a `main` valida los datos, corre las pruebas y publica en `https://<usuario>.github.io/<repositorio>/`.
-
-Todas las rutas de la app son relativas, así que funciona en esa subruta sin cambios.
-
-## Fuentes
-
-Planes publicados en [Informática UNAHUR](https://informaticaunahur.github.io/carreras/), vigentes desde el 2.º cuatrimestre 2026. En los casos en que la página y el PDF del plan no coinciden se usó el PDF (ver `data/notes.json`).
+3. Cada push a `main` valida los datos, corre las pruebas y publica. Las rutas son relativas, así que funciona en cualquier subruta.
 
 ## Licencia
 

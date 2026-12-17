@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tablero de correlativas · ITI UNAHUR</title>
+    <meta
+      name="description"
+      content="Herramienta no oficial para seguir materias aprobadas, correlativas y simultaneidad de las carreras de Informática de la UNAHUR."
+    />
+    <meta name="theme-color" content="#2457d6" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="src/styles.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#v">Saltar al contenido</a>
+    <main>
+      <h1>Tablero de correlativas · Instituto de Tecnología e Ingeniería</h1>
+      <p class="sub">
+        Herramienta no oficial. Una materia marcada cuenta en todas las carreras donde aparece con
+        el mismo nombre. Las marcas se guardan solo en este navegador.
+        <a href="index.html">Volver a la presentación</a>.
+      </p>
+      <div id="hd">
+        <nav id="nav" aria-label="Carreras"></nav>
+        <div id="tb"></div>
+      </div>
+      <div id="v" tabindex="-1"></div>
+      <div id="f"></div>
+      <p id="msg" class="note" role="status"></p>
+      <input type="file" id="imp" accept="application/json,.json" hidden />
+      <footer class="note">
+        Fuente de los planes:
+        <a href="https://unahur.edu.ar/instituto-de-tecnologia-e-ingenieria/"
+          >Instituto de Tecnología e Ingeniería</a
+        >
+        y <a href="https://informaticaunahur.github.io/carreras/">Informática UNAHUR</a>. Proyecto
+        independiente, sin relación oficial con la universidad. Ante cualquier duda, consultá con el
+        Instituto de Tecnología e Ingeniería.
+      </footer>
+    </main>
+    <noscript>Esta herramienta necesita JavaScript.</noscript>
+  </body>
+</html>

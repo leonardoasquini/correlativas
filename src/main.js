@@ -1,12 +1,19 @@
-import { loadData } from "./data.js";
+import { loadData, subset } from "./data.js";
 import { createStore } from "./state.js";
 import { listView } from "./views/list.js";
 import { mapView, drawLines } from "./views/map.js";
-import { simView } from "./views/sim.js";
+import { simPicker, simView } from "./views/sim.js";
 import { esc, termLabel } from "./views/ui.js";
 
 const $ = (selector) => document.querySelector(selector);
-const ui = { tab: "", view: "list", sel: null, onlyShared: true, confirmReset: false };
+const ui = {
+  tab: "",
+  view: "list",
+  sel: null,
+  onlyShared: true,
+  confirmReset: false,
+  cmp: new Set(),
+};
 let ctx;
 let installPrompt = null;
 let msgTimer;
@@ -58,7 +65,7 @@ function footer() {
 function focusSelector() {
   const el = document.activeElement;
   if (!el || el === document.body) return null;
-  for (const key of ["id", "sel", "tab", "v", "go", "act"]) {
+  for (const key of ["id", "sel", "tab", "v", "go", "act", "cmp", "cmpall"]) {
     if (el.dataset?.[key]) return `[data-${key}="${el.dataset[key]}"]`;
   }
   return null;
@@ -70,6 +77,7 @@ function render() {
   const scrollX = oldMap ? oldMap.scrollLeft : 0;
 
   $("#nav").innerHTML =
+    `<a class="btn" href="index.html">Inicio</a>` +
     ctx.careers
       .map((c) => {
         const current = ui.tab === c.id;
@@ -81,7 +89,10 @@ function render() {
 
   const career = ctx.byId[ui.tab];
   $("#v").innerHTML = !career
-    ? simView(ctx, ui.onlyShared)
+    ? simPicker(ctx, ui.cmp) +
+      (ui.cmp.size < 2
+        ? `<p class="note">Elegí al menos dos carreras para compararlas.</p>`
+        : simView(subset(ctx, [...ui.cmp]), ui.onlyShared))
     : ui.view === "map"
       ? mapView(ctx, career, ui.sel)
       : listView(ctx, career);
@@ -117,12 +128,18 @@ async function importFile(file) {
 }
 
 function onButton(button) {
-  const { tab, v, go, act } = button.dataset;
+  const { tab, v, go, act, cmp, cmpall } = button.dataset;
   if (tab) {
     ui.tab = tab;
     ui.sel = null;
     ui.confirmReset = false;
+    history.replaceState(null, "", `#${tab}`);
     scrollTo(0, 0);
+  } else if (cmp) {
+    if (ui.cmp.has(cmp)) ui.cmp.delete(cmp);
+    else ui.cmp.add(cmp);
+  } else if (cmpall) {
+    ui.cmp = new Set(cmpall === "1" ? ctx.careers.map((c) => c.id) : []);
   } else if (v) {
     ui.view = v;
   } else if (go) {
@@ -185,8 +202,23 @@ async function init() {
   }
   ctx.store = createStore(new Set(Object.keys(ctx.subjects)));
   ctx.store.subscribe(render);
+  ui.cmp = new Set(ctx.careers.map((c) => c.id));
   ui.tab = ctx.careers[0].id;
+  applyHash();
+  addEventListener("hashchange", () => {
+    applyHash();
+    render();
+  });
   render();
+}
+
+/** Permite entrar directo a una carrera (app.html#ci) o a la comparación (app.html#sim). */
+function applyHash() {
+  const id = location.hash.slice(1);
+  if (id === "sim" || ctx.byId[id]) {
+    ui.tab = id;
+    ui.sel = null;
+  }
 }
 
 init();

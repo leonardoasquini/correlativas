@@ -1,0 +1,65 @@
+{
+ "id": "ma",
+ "name": "Licenciatura en Gestión del Mantenimiento",
+ "short": "Mantenimiento",
+ "area": "Mantenimiento y diseño",
+ "kind": "Licenciatura",
+ "duration": "4 años",
+ "intermediate": "Técnico/a Universitario/a en Mantenimiento Industrial (2 años y medio)",
+ "source": "https://unahur.edu.ar/licenciatura-en-gestion-del-mantenimiento/",
+ "validFrom": "2026-2C",
+ "termsEstimated": true,
+ "subjectCredits": 210,
+ "normativa": "Plan RCS 381/24; correlativas RCS 29/25",
+ "terms": [
+  [
+   {"id": "MAT", "requires": []},
+   {"id": "IGM", "requires": []},
+   {"id": "CUL", "requires": []},
+   {"id": "QUGE", "requires": []},
+   {"id": "ORIN", "requires": []}
+  ],
+  [
+   {"id": "FIS", "requires": []},
+   {"id": "SRG", "requires": []},
+   {"id": "ELE", "requires": []},
+   {"id": "SHMA", "requires": []}
+  ],
+  [
+   {"id": "MEM", "requires": ["MAT", "FIS", "QUGE"]},
+   {"id": "HINE", "requires": ["MAT", "FIS", "QUGE"]},
+   {"id": "PLMA", "requires": ["IGM"]},
+   {"id": "UNA", "requires": []}
+  ],
+  [
+   {"id": "ININ", "requires": ["FIS", "QUGE", "SHMA"]},
+   {"id": "COGE", "requires": ["MAT", "IGM"]},
+   {"id": "INEL", "requires": ["ELE", "SHMA"]},
+   {"id": "GECA", "requires": ["ORIN"]}
+  ],
+  [
+   {"id": "TEPR", "requires": ["ININ"]},
+   {"id": "RDC", "requires": ["ELE"]},
+   {"id": "PIGM", "requires": ["ININ", "PLMA"]}
+  ],
+  [
+   {"id": "PYE", "requires": ["MAT", "IGM"], "credits": 6},
+   {"id": "OPEM", "requires": ["PLMA"]},
+   {"id": "CGP", "requires": ["COGE"]},
+   {"id": "POMAI", "requires": ["PLMA", "PIGM"]},
+   {"id": "ANCO", "requires": ["PLMA", "PIGM"]}
+  ],
+  [
+   {"id": "APP", "requires": ["ININ", "COGE"]},
+   {"id": "EFEN", "requires": ["ININ", "INEL"]},
+   {"id": "POMAII", "requires": ["POMAI"]},
+   {"id": "EEP", "requires": ["PIGM"]}
+  ],
+  [
+   {"id": "SGAAM", "requires": ["GECA"]},
+   {"id": "SIMS", "requires": ["COGE", "OPEM"]},
+   {"id": "ECCVA", "requires": ["PIGM"]},
+   {"id": "PFGM", "requires": ["PIGM", "POMAII"]}
+  ]
+ ]
+}

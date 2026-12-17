@@ -7,8 +7,11 @@ export const creditsOf = (subjects, item) => item.credits ?? subjects[item.id].c
 export const termLabel = (index) => `Cuatrimestre ${index + 1} · Año ${(index >> 1) + 1}`;
 
 /** `approved` es cualquier objeto con `has(id)` (un Set o el store de progreso). */
+export const isDone = (item, approved) =>
+  approved.has(item.id) || (item.alternatives ?? []).some((id) => approved.has(id));
+
 export function status(item, approved) {
-  if (approved.has(item.id)) return STATUS.DONE;
+  if (isDone(item, approved)) return STATUS.DONE;
   return item.requires.every((id) => approved.has(id)) ? STATUS.AVAILABLE : STATUS.BLOCKED;
 }
 
@@ -41,7 +44,7 @@ export function doubleImpact(careers, where, approved) {
     .map((id) => ({
       id,
       careers: where[id].filter(
-        (cid) => status(findItem(byId[cid], id), approved) === STATUS.AVAILABLE,
+        (cid) => byId[cid] && status(findItem(byId[cid], id), approved) === STATUS.AVAILABLE,
       ),
     }))
     .filter((entry) => entry.careers.length > 1)

@@ -2,10 +2,15 @@
  "id": "ia",
  "name": "Tecnicatura Universitaria en Inteligencia Artificial",
  "short": "Tec. IA",
+ "area": "Informática y computación",
+ "kind": "Tecnicatura universitaria",
+ "duration": "2 años y medio",
+ "intermediate": null,
  "source": "https://informaticaunahur.github.io/tecnicatura-inteligencia-artificial/",
  "validFrom": "2026-2C",
  "termsEstimated": false,
  "subjectCredits": 108,
+ "normativa": "Correlativas según la página Informática UNAHUR (no se encontró resolución de correlativas para contrastar)",
  "terms": [
   [
    {"id": "MI1", "requires": []},

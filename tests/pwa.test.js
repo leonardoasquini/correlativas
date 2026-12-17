@@ -17,6 +17,7 @@ describe("app instalable", () => {
     const existing = new Set([
       "./",
       "index.html",
+      "app.html",
       "manifest.webmanifest",
       ...walk("icons"),
       ...walk("src"),

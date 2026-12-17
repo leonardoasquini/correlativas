@@ -1,0 +1,47 @@
+{
+ "id": "em",
+ "name": "Tecnicatura Universitaria en Electromovilidad",
+ "short": "Tec. Electromovilidad",
+ "area": "Ingeniería y energía",
+ "kind": "Tecnicatura universitaria",
+ "duration": "2 años y medio",
+ "intermediate": null,
+ "source": "https://unahur.edu.ar/tecnicatura-universitaria-en-electromovilidad/",
+ "validFrom": "2026-2C",
+ "termsEstimated": false,
+ "subjectCredits": 125,
+ "normativa": "Plan RCS 306/25; correlativas RCS 25/2026",
+ "terms": [
+  [
+   {"id": "IEE", "requires": []},
+   {"id": "AGA", "requires": []},
+   {"id": "CUL", "requires": []},
+   {"id": "IAM", "requires": []}
+  ],
+  [
+   {"id": "ELE", "requires": ["IEE", "IAM"]},
+   {"id": "ELEI", "requires": ["IEE"]},
+   {"id": "ANMAI", "requires": ["IAM"]},
+   {"id": "FISI", "requires": ["IAM"]}
+  ],
+  [
+   {"id": "ELEII", "requires": ["ELEI"]},
+   {"id": "SIME", "requires": ["ELE"]},
+   {"id": "PRO", "requires": ["CUL"]},
+   {"id": "FISII", "requires": ["FISI"]}
+  ],
+  [
+   {"id": "CIEL", "requires": ["AGA", "ELE"]},
+   {"id": "ELEC", "requires": ["SIME"]},
+   {"id": "QUI", "requires": []},
+   {"id": "UNA", "requires": []},
+   {"id": "INGI", "requires": []}
+  ],
+  [
+   {"id": "ELEIII", "requires": ["ELEII"]},
+   {"id": "DIEI", "requires": ["CIEL"]},
+   {"id": "MAELI", "requires": ["CIEL"]},
+   {"id": "EICE", "requires": ["ELEII", "CIEL"]}
+  ]
+ ]
+}

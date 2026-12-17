@@ -2,10 +2,15 @@
  "id": "vj",
  "name": "Licenciatura en Desarrollo de Videojuegos y Simulaciones",
  "short": "Videojuegos",
+ "area": "Informática y computación",
+ "kind": "Licenciatura",
+ "duration": "4 años",
+ "intermediate": "Técnico/a Universitario/a en Programación de Videojuegos (2 años)",
  "source": "https://informaticaunahur.github.io/licenciatura-videojuegos-simulaciones/",
  "validFrom": "2026-2C",
  "termsEstimated": false,
  "subjectCredits": 210,
+ "normativa": "Correlativas según la página Informática UNAHUR (no se encontró resolución de correlativas para contrastar)",
  "terms": [
   [
    {"id": "MI1", "requires": []},

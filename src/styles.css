@@ -453,3 +453,59 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  white-space: nowrap;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--tx);
+  text-decoration: none;
+}
+a.btn.pri {
+  background: var(--ac);
+  border-color: var(--ac);
+  color: #fff;
+}
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.pick button {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.hero {
+  margin: 0 0 18px;
+}
+.hero p {
+  max-width: 70ch;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 14px 0 6px;
+}
+.stat b {
+  display: block;
+  font-size: 24px;
+}
+.hc h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+.hc .acts {
+  margin-top: 10px;
+}
+h2 {
+  font-size: 18px;
+  margin: 26px 0 8px;
+}

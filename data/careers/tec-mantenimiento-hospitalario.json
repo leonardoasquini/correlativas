@@ -1,0 +1,46 @@
+{
+ "id": "ho",
+ "name": "Tecnicatura Universitaria en Mantenimiento Hospitalario",
+ "short": "Tec. Mant. Hospitalario",
+ "area": "Mantenimiento y diseño",
+ "kind": "Tecnicatura universitaria",
+ "duration": "2 años y medio",
+ "intermediate": null,
+ "source": "https://unahur.edu.ar/tecnicatura-universitaria-en-mantenimiento-hospitalario",
+ "validFrom": "2026-2C",
+ "termsEstimated": true,
+ "subjectCredits": 124,
+ "normativa": "Plan RCS 276/25; correlativas RCS 307/25",
+ "terms": [
+  [
+   {"id": "MAT", "requires": []},
+   {"id": "IGM", "requires": []},
+   {"id": "CUL", "requires": []},
+   {"id": "QUGE", "requires": []},
+   {"id": "OSS", "requires": []}
+  ],
+  [
+   {"id": "FIS", "requires": []},
+   {"id": "SRG", "requires": []},
+   {"id": "ELE", "requires": []},
+   {"id": "SHMA", "requires": []}
+  ],
+  [
+   {"id": "MEM", "requires": ["MAT", "FIS", "QUGE"]},
+   {"id": "HINE", "requires": ["MAT", "FIS", "QUGE"]},
+   {"id": "PLMA", "requires": ["IGM"]},
+   {"id": "UNA", "requires": []}
+  ],
+  [
+   {"id": "INHO", "requires": ["FIS", "QUGE", "SHMA"]},
+   {"id": "COGE", "requires": ["MAT", "IGM"]},
+   {"id": "INEL", "requires": ["ELE", "SHMA"]},
+   {"id": "GECA", "requires": ["OSS"]}
+  ],
+  [
+   {"id": "GMAA", "requires": ["FIS", "QUGE", "SHMA"]},
+   {"id": "RDC", "requires": ["ELE"]},
+   {"id": "PIMH", "requires": ["INHO", "PLMA"]}
+  ]
+ ]
+}

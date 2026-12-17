@@ -1,0 +1,82 @@
+{
+ "id": "me",
+ "name": "Ingeniería Metalúrgica",
+ "short": "Ing. Metalúrgica",
+ "area": "Ingeniería y energía",
+ "kind": "Ingeniería",
+ "duration": "5 años",
+ "intermediate": "Técnico/a Universitario/a en Metalurgia (2 años y medio)",
+ "source": "https://unahur.edu.ar/ingenieria-metalurgica/",
+ "validFrom": "2026-2C",
+ "termsEstimated": false,
+ "subjectCredits": 270,
+ "normativa": "Plan RCS 303/25; correlativas RCS 24/2026",
+ "terms": [
+  [
+   {"id": "INME", "requires": []},
+   {"id": "AGA", "requires": []},
+   {"id": "CUL", "requires": []},
+   {"id": "QUI", "requires": []},
+   {"id": "IAM", "requires": []}
+  ],
+  [
+   {"id": "METI", "requires": ["INME"]},
+   {"id": "SRG", "requires": []},
+   {"id": "FISI", "requires": ["IAM"]},
+   {"id": "UNA", "requires": []},
+   {"id": "ANMAI", "requires": ["IAM"]}
+  ],
+  [
+   {"id": "TEAN", "requires": ["QUI"]},
+   {"id": "PRO", "requires": ["CUL"]},
+   {"id": "METII", "requires": ["METI"]},
+   {"id": "INGI", "requires": []},
+   {"id": "FISII", "requires": ["FISI"]}
+  ],
+  [
+   {"id": "IASH", "requires": ["QUI"]},
+   {"id": "MTM", "requires": ["QUI"]},
+   {"id": "PYE", "requires": ["AGA", "ANMAI"], "credits": 6},
+   {"id": "INGII", "requires": ["INGI"]},
+   {"id": "ENMA", "requires": ["FISI"]}
+  ],
+  [
+   {"id": "EICIMI", "requires": ["SRG", "METII", "IASH"]},
+   {"id": "ANMAII", "requires": ["ANMAI"]},
+   {"id": "TER", "requires": ["QUI", "FISI"]}
+  ],
+  [
+   {"id": "ORIN", "requires": ["EICIMI"]},
+   {"id": "CIMA", "requires": ["METII", "ENMA"]},
+   {"id": "FISIII", "requires": ["FISII", "ANMAII"]},
+   {"id": "MAAV", "requires": ["ANMAII"]},
+   {"id": "QUINII", "requires": ["QUI"]}
+  ],
+  [
+   {"id": "MEFI", "requires": ["METII", "FISII"]},
+   {"id": "ERM", "requires": ["FISI"]},
+   {"id": "FIME", "requires": ["TER", "QUINII"]},
+   {"id": "ESC", "requires": ["FISII"]}
+  ],
+  [
+   {"id": "MEFL", "requires": ["ANMAII", "TER"]},
+   {"id": "INTE", "requires": ["TER"]},
+   {"id": "SOL", "requires": ["MEFI", "ESC"]},
+   {"id": "MTTMF", "requires": ["FISIII", "FIME"]},
+   {"id": "ECO", "requires": ["EICIMI", "ORIN"]}
+  ],
+  [
+   {"id": "RECE", "requires": ["TER", "FIME"]},
+   {"id": "MEMNF", "requires": ["MTM", "MEFI"]},
+   {"id": "PRM", "requires": ["CIMA", "FIME"]},
+   {"id": "MTTMN", "requires": ["FISIII", "FIME"]},
+   {"id": "LEG", "requires": ["ORIN"]}
+  ],
+  [
+   {"id": "PRA", "requires": ["INTE", "RECE"]},
+   {"id": "COPL", "requires": ["MEFI", "ERM"]},
+   {"id": "FMFNF", "requires": ["MEFI", "MEFL", "RECE"]},
+   {"id": "EICIMII", "requires": ["CIMA", "FIME", "ECO"]}
+  ]
+ ]
+}

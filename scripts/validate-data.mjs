@@ -3,6 +3,13 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const normalize = (text) =>
+  text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** Devuelve { errors, warnings }. Los errores rompen el CI; las advertencias solo informan. */
@@ -19,9 +26,25 @@ export function validate({ subjects, careers }) {
       errors.push(`subjects: ${id} con créditos inválidos`);
   }
 
+  const names = new Map();
+  for (const [id, subject] of Object.entries(subjects)) {
+    const key = normalize(subject.name ?? "");
+    if (names.has(key)) errors.push(`subjects: ${id} y ${names.get(key)} tienen el mismo nombre`);
+    names.set(key, id);
+  }
+
   for (const career of careers) {
     const c = career.id;
-    for (const field of ["id", "name", "short", "source", "validFrom"]) {
+    for (const field of [
+      "id",
+      "name",
+      "short",
+      "area",
+      "kind",
+      "duration",
+      "source",
+      "validFrom",
+    ]) {
       if (typeof career[field] !== "string" || !career[field])
         errors.push(`${c}: falta el campo "${field}"`);
     }
@@ -36,6 +59,10 @@ export function validate({ subjects, careers }) {
         if (termOf.has(item.id)) errors.push(`${c}: ${item.id} aparece dos veces`);
         if (item.credits !== undefined && (!Number.isInteger(item.credits) || item.credits <= 0)) {
           errors.push(`${c}: ${item.id} con créditos inválidos`);
+        }
+        for (const alt of item.alternatives ?? []) {
+          if (!subjects[alt] || alt === item.id)
+            errors.push(`${c}: ${item.id} tiene una alternativa inválida (${alt})`);
         }
         termOf.set(item.id, n);
         byId.set(item.id, item);

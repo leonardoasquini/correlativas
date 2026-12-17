@@ -2,6 +2,7 @@ import { careerStats, creditsOf, doubleImpact, findItem, sharedBetween, status }
 import { checkbox, esc, LABEL, statsCard } from "./ui.js";
 
 export function simView(ctx, onlyShared) {
+  // `ctx` ya viene restringido a las carreras elegidas (ver subset en data.js).
   const { subjects, careers, where, byId, store } = ctx;
   let html = `<div class="cards">${careers.map((c) => statsCard(c, careerStats(c, subjects, store))).join("")}</div>`;
 
@@ -50,4 +51,14 @@ export function simView(ctx, onlyShared) {
     html += "</tr>";
   }
   return `${html}</table></div>`;
+}
+
+export function simPicker(ctx, selected) {
+  const chips = ctx.careers
+    .map((c) => {
+      const on = selected.has(c.id);
+      return `<button data-cmp="${c.id}" aria-pressed="${on}"${on ? ' class="on"' : ""}>${esc(c.short)}</button>`;
+    })
+    .join("");
+  return `<div class="pick" role="group" aria-label="Carreras a comparar"><span class="note">Carreras a comparar:</span>${chips}<button data-cmpall="1">Todas</button><button data-cmpall="0">Ninguna</button></div>`;
 }
