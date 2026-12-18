@@ -545,3 +545,39 @@ h2 {
 .cover .note {
   margin: 0;
 }
+
+.cover {
+  min-height: calc(100svh - 110px);
+  justify-content: center;
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 14px 0 6px;
+}
+.features .card b {
+  display: block;
+  margin-bottom: 4px;
+}
+a.btn.big {
+  min-height: 46px;
+  padding: 10px 20px;
+  font-size: 16px;
+}
+.page-head {
+  margin: 0 0 6px;
+}
+.page-head h1 {
+  margin: 0 0 6px;
+  font-size: clamp(26px, 5vw, 36px);
+}
+.page-head .eyebrow {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.page-head .lead2 {
+  margin: 0;
+  max-width: 65ch;
+  color: var(--mu);
+}

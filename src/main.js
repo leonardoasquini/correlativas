@@ -77,7 +77,7 @@ function render() {
   const scrollX = oldMap ? oldMap.scrollLeft : 0;
 
   $("#nav").innerHTML =
-    `<a class="btn" href="index.html">Inicio</a>` +
+    `<a class="btn" href="carreras.html">Carreras</a>` +
     ctx.careers
       .map((c) => {
         const current = ui.tab === c.id;
