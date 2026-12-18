@@ -33,7 +33,7 @@ jobs:
       - name: Armar el sitio (solo archivos públicos)
         run: |
           mkdir _site
-          cp -r index.html app.html manifest.webmanifest sw.js icons src data _site/
+          cp -r index.html carreras.html app.html manifest.webmanifest sw.js icons src data _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
