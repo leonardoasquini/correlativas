@@ -29,7 +29,7 @@ beforeAll(async () => {
 describe("interfaz", () => {
   it("muestra las diez carreras más la comparación, y la primera por cuatrimestres", () => {
     expect($("#nav").querySelectorAll("button")).toHaveLength(11);
-    expect($("#nav a").getAttribute("href")).toBe("index.html");
+    expect($("#nav a").getAttribute("href")).toBe("carreras.html");
     expect($("#v").textContent).toContain("Cuatrimestre 1 · Año 1");
     expect($$("#v tr").length).toBeGreaterThan(30);
   });

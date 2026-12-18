@@ -18,6 +18,7 @@ describe("app instalable", () => {
       "./",
       "index.html",
       "app.html",
+      "carreras.html",
       "manifest.webmanifest",
       ...walk("icons"),
       ...walk("src"),

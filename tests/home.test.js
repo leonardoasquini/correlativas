@@ -7,7 +7,9 @@ const $$ = (s) => document.querySelectorAll(s);
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
 beforeAll(async () => {
-  document.body.innerHTML = readFileSync("index.html", "utf8").match(/<body>([\s\S]*)<\/body>/)[1];
+  document.body.innerHTML = readFileSync("carreras.html", "utf8").match(
+    /<body>([\s\S]*)<\/body>/,
+  )[1];
   globalThis.fetch = async (path) => ({
     ok: true,
     json: async () => JSON.parse(readFileSync(path, "utf8")),
