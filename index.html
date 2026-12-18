@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Correlativas ITI UNAHUR · Todas las carreras</title>
+    <title>Correlativas ITI UNAHUR · Presentación</title>
     <meta
       name="description"
       content="Herramienta no oficial para seguir materias, correlativas y simultaneidad de todas las carreras del Instituto de Tecnología e Ingeniería de la UNAHUR."
@@ -13,12 +13,11 @@
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <link rel="stylesheet" href="src/styles.css" />
-    <script type="module" src="src/home.js"></script>
+    <script type="module" src="src/cover.js"></script>
   </head>
   <body>
-    <a class="skip" href="#v">Saltar al contenido</a>
     <main>
-      <header class="cover">
+      <div class="cover">
         <p class="eyebrow">Instituto de Tecnología e Ingeniería · UNAHUR</p>
         <h1>Correlativas y simultaneidad de carreras</h1>
         <p class="lead">
@@ -27,15 +26,34 @@
           vez, el tablero valida tus materias aprobadas entre todas ellas.
         </p>
         <p class="cta">
-          <a class="btn pri" href="#v">Ver las carreras</a>
-          <a class="btn" href="app.html#sim">Comparar carreras</a>
+          <a class="btn pri big" href="carreras.html">Ver las carreras</a>
+          <a class="btn big" href="app.html#sim">Comparar carreras</a>
         </p>
+        <div class="features">
+          <div class="card">
+            <b>Por cuatrimestres</b
+            ><span class="note"
+              >Lista de cada plan con correlativas, créditos y qué podés cursar hoy.</span
+            >
+          </div>
+          <div class="card">
+            <b>Mapa de correlatividades</b
+            ><span class="note"
+              >Las materias conectadas: tocá una y mirá qué necesita y qué habilita.</span
+            >
+          </div>
+          <div class="card">
+            <b>Varias carreras a la vez</b
+            ><span class="note"
+              >Lo aprobado en una cuenta en las demás. Compará materias y créditos en común.</span
+            >
+          </div>
+        </div>
         <p class="note">
           Herramienta no oficial. Planes vigentes desde el 2.º cuatrimestre 2026. Tus marcas se
           guardan solo en este navegador.
         </p>
-      </header>
-      <div id="v" tabindex="-1"></div>
+      </div>
       <footer class="note">
         Fuentes:
         <a href="https://unahur.edu.ar/instituto-de-tecnologia-e-ingenieria/"
@@ -46,6 +64,5 @@
         independiente, sin relación oficial con la universidad.
       </footer>
     </main>
-    <noscript>Esta herramienta necesita JavaScript.</noscript>
   </body>
 </html>

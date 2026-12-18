@@ -12,7 +12,8 @@ Herramienta **no oficial** para seguir materias aprobadas, correlativas y simult
 
 ## Qué incluye
 
-- **Presentación** (`index.html`): todas las carreras agrupadas por área, con tu avance en cada una y un resumen de las materias que se repiten.
+- **Portada** (`index.html`): presentación de la herramienta, con accesos al menú y a la comparación.
+- **Menú de carreras** (`carreras.html`): todas las carreras agrupadas por área, con tu avance en cada una y un resumen de las materias que se repiten.
 - **Tablero** (`app.html`): lista por cuatrimestres, mapa de correlatividades, y una vista de **simultaneidad** donde elegís qué carreras comparar (materias y créditos en común, materias disponibles hoy en más de una carrera y una matriz con el cuatrimestre de cada una). Se puede entrar directo con `app.html#el`, `app.html#sim`, etc.
 - **Validación entre carreras**: una materia aprobada cuenta en todas las carreras donde figura con el mismo nombre, y algunas se acreditan con materias de otra carrera (por ejemplo la Optativa de Ing. Eléctrica).
 - Exportar e importar el progreso, app instalable (PWA) que funciona sin conexión, accesible desde teclado y lectores de pantalla.
@@ -51,7 +52,8 @@ npm run check     # lint + formato + validación de datos + pruebas
 ### Estructura
 
 ```
-index.html, src/home.js     presentación de todas las carreras
+index.html, src/cover.js    portada
+carreras.html, src/home.js  menú con todas las carreras
 app.html, src/main.js       tablero (lista, mapa, simultaneidad)
 src/logic.js                reglas puras (estados, estadísticas, cruces)
 src/state.js                progreso del usuario (localStorage, exportar/importar)
