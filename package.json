@@ -10,8 +10,8 @@
   "scripts": {
     "start": "npx --yes serve .",
     "lint": "eslint .",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "prettier --write . --ignore-path prettier.ignore",
+    "format:check": "prettier --check . --ignore-path prettier.ignore",
     "validate": "node scripts/validate-data.mjs",
     "test": "vitest run",
     "check": "npm run lint && npm run format:check && npm run validate && npm test"
@@ -23,5 +23,9 @@
     "jsdom": "^31.2.0",
     "prettier": "^3.10.2",
     "vitest": "^5.1.2"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "trailingComma": "all"
   }
 }

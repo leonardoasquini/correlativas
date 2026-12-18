@@ -94,7 +94,7 @@ El validador revisa que toda materia y correlativa exista y esté en el plan, qu
 
 ## Publicar en GitHub Pages
 
-1. Subí el repositorio a GitHub (rama `main`). Las carpetas que empiezan con punto (`.github`) se crean desde la web con **Add file → Create new file**, escribiendo la ruta completa, o con git.
+1. Subí el repositorio a GitHub (rama `main`). Lo único que empieza con punto es `.github/workflows/`: si subís los archivos desde la web, creá esos dos archivos con **Add file → Create new file**, escribiendo la ruta completa, o usá git.
 2. En **Settings → Pages**, elegí **Source: GitHub Actions**.
 3. Cada push a `main` valida los datos, corre las pruebas y publica. Las rutas son relativas, así que funciona en cualquier subruta.
 

@@ -1,7 +1,7 @@
 // Service worker: la app funciona sin conexión y se actualiza sola.
 // Estrategia: se responde desde la caché y se refresca en segundo plano (los cambios de los
 // planes aparecen en la siguiente apertura). Si cambia la estructura de archivos, subí VERSION.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `iti-unahur-correlativas-${VERSION}`;
 const SHELL = [
   "./",
